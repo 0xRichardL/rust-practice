@@ -14,3 +14,14 @@ fn moves_copies_and_clones_values() {
     let cloned = new_owner.clone();
     assert_eq!(new_owner, cloned);
 }
+
+#[test]
+fn icorrect_ownership_usage() {
+    let a = String::from("hello");
+    // Uncomment below to fail the compile.
+    // let b = a;
+    // println!("{a} {b}");
+
+    let b = a.clone();
+    println!("{a} {b}");
+}
