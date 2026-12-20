@@ -1,31 +1,30 @@
 # Rust Practice
 
-A personal workspace for learning Rust through small concept demos, algorithms, coding problems, and interview exercises. Each Rust file can be read, run, and tested on its own.
+A personal library project for learning Rust through small concept demos, algorithms, coding problems, and interview exercises. Each exercise can be tested independently.
 
 ## Layout
 
 | Path | Purpose |
 | --- | --- |
-| `concepts/basics/` | Language, modules, standard library, files, CLI, and errors |
-| `concepts/concurrency/` | Async, threads, channels, synchronization, processes, subprocesses, and cleanup |
-| `algorithms/` | Algorithm implementations with nearby tests |
-| `problems/leetcode/` | LeetCode exercises |
-| `problems/hackerrank/` | HackerRank exercises |
-| `interviews/` | Company and mock interview exercises |
+| `src/concepts/basics/` | Language, modules, standard library, files, CLI, and errors |
+| `src/concepts/concurrency/` | Async, threads, channels, synchronization, processes, subprocesses, and cleanup |
+| `src/algorithms/` | Algorithm implementations with nearby tests |
+| `src/problems/leetcode/` | LeetCode exercises |
+| `src/problems/hackerrank/` | HackerRank exercises |
+| `src/interviews/` | Company and mock interview exercises |
 
 ## Setup
 
 Install the tools on macOS with Homebrew.
 
 ```sh
-brew install rust rust-script
+brew install rust
 ```
 
 For a rustup-managed toolchain, install [rustup](https://rustup.rs/) first and run the following commands.
 
 ```sh
 rustup default stable
-cargo install rust-script --locked
 ```
 
 Check the installed versions.
@@ -33,46 +32,42 @@ Check the installed versions.
 ```sh
 rustc --version
 cargo --version
-rust-script --version
 ```
 
-Keep the tools current with `brew upgrade rust rust-script`, or, if using rustup, `rustup update stable` followed by `cargo install rust-script --locked`.
+Keep the tools current with `brew upgrade rust` or `rustup update stable`.
 
 ## Run and test
 
 Run these commands from the repository root.
 
 ```sh
-rust-script concepts/basics/ownership.rs
-rust-script concepts/concurrency/threads.rs
-rust-script algorithms/binary_search.rs
-rust-script --test algorithms/binary_search.rs
+cargo test
+cargo test concepts::basics::ownership
+cargo test concepts::concurrency::threads
+cargo test algorithms::binary_search
 ```
 
-`rust-script` compiles each file as needed and caches the generated build. Every script uses a `main` function and can include unit tests in a `#[cfg(test)]` module. See the [rust-script documentation](https://rust-script.org/).
+Use `cargo check --tests` to check the practice modules without running them. Add `-- --nocapture` to `cargo test` to see any printed output.
 
-The installed `rust-script` defaults to Rust edition 2021, even with the latest compiler. For a script using Rust 2024 edition-specific features, put this manifest at the top of the file.
+## Add an exercise
 
-````rust
-//! ```cargo
-//! [package]
-//! edition = "2024"
-//! ```
+Create a file such as `src/concepts/basics/new_topic.rs` with an exercise and its tests.
 
-fn main() {
-    println!("Rust 2024");
+```rust
+#[test]
+fn adds_numbers() {
+    assert_eq!(2 + 3, 5);
 }
-````
+```
+
+Declare it in `src/concepts/basics/mod.rs` so Cargo and rust-analyzer can discover it.
+
+```rust
+mod new_topic;
+```
+
+Run it with `cargo test new_topic`.
 
 ## External dependencies
 
-Declare dependencies at the top of a script when needed.
-
-```rust
-// cargo-deps: serde_json="1"
-
-fn main() {
-    let data = serde_json::json!({ "language": "Rust" });
-    println!("{data}");
-}
-```
+The root `Cargo.toml` specifies the Rust edition and dependencies for all modules. Add a dependency with a command such as `cargo add serde_json` when needed.

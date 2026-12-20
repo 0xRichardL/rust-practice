@@ -19,11 +19,6 @@ fn binary_search(values: &[i32], target: i32) -> Option<usize> {
     None
 }
 
-fn main() {
-    let numbers = [1, 3, 5, 7, 9];
-    println!("Index of 7: {:?}", binary_search(&numbers, 7));
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;

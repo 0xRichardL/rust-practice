@@ -1,14 +1,16 @@
-fn main() {
+#[test]
+fn moves_copies_and_clones_values() {
     let original = String::from("hello");
     let new_owner = original;
-    println!("Moved value: {new_owner}");
+    assert_eq!(new_owner, "hello");
 
     // Integers implement Copy, so both bindings remain usable.
     let first = 42;
     let second = first;
-    println!("Copied values: {first}, {second}");
+    assert_eq!(first, 42);
+    assert_eq!(second, 42);
 
     // Cloning a String makes a separate owned value.
     let cloned = new_owner.clone();
-    println!("Cloned values: {new_owner}, {cloned}");
+    assert_eq!(new_owner, cloned);
 }

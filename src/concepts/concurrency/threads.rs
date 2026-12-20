@@ -1,6 +1,7 @@
 use std::thread;
 
-fn main() {
+#[test]
+fn sums_values_in_worker_thread() {
     let values = vec![1, 2, 3];
 
     // Move ownership of the vector into the spawned thread.
@@ -8,5 +9,5 @@ fn main() {
 
     // Join waits for the thread to finish and returns its result.
     let total = worker.join().expect("worker thread panicked");
-    println!("Sum: {total}");
+    assert_eq!(total, 6);
 }
