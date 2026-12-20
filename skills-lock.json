@@ -1,0 +1,19 @@
+{
+  "skills": {
+    "build-learning-guide": {
+      "commit": "31bb264aa0274ecb8e33629c088da93cc1ae5287",
+      "computedHash": "a1eca31680bc9a3ee0b9390a793fd362bb2ce363ebe349e82444da076d54f96a",
+      "skillPath": "skills/build-learning-guide/SKILL.md",
+      "source": "0xRichardL/skills",
+      "sourceType": "github"
+    },
+    "run-learning-guide": {
+      "commit": "31bb264aa0274ecb8e33629c088da93cc1ae5287",
+      "computedHash": "1a59db2d6c4d287a5d0d1e20a1963f8ef8e55dc9458b8bbb88231af6d8c55abd",
+      "skillPath": "skills/run-learning-guide/SKILL.md",
+      "source": "0xRichardL/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
